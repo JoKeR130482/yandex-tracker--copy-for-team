@@ -1,0 +1,25 @@
+{
+  "issue.action": [
+    {
+      "slug": "yandex-tracker--copy-for-team",
+      "version": "1.0.0",
+      "permissions": {
+        "data": [
+          "tracker:issues:read",
+          "tracker:issues:write",
+          "tracker:queues:read",
+          "tracker:users:read"
+        ],
+        "ui": [
+          "toaster"
+        ]
+      },
+      "entrypoint": "index.html",
+      "title": {
+        "ru": "Копировать для команды",
+        "en": "Copy for team"
+      },
+      "downloadUrl": "http://localhost:5173/plugins-debug"
+    }
+  ]
+}
