@@ -1,0 +1,450 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Manifest",
+  "description": "Schema for validating plugin manifest",
+  "type": "object",
+  "required": [
+    "slug",
+    "version",
+    "permissions",
+    "name",
+    "description",
+    "support"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the plugin ()",
+      "minLength": 3,
+      "maxLength": 63,
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "manifest_version": {
+      "type": "number",
+      "description": "Manifest format version",
+      "minimum": 1
+    },
+    "supported_services": {
+      "type": "array",
+      "description": "Supported services for this plugin",
+      "items": {
+        "type": "string",
+        "enum": [
+          "tracker"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "slug": {
+      "type": "string",
+      "description": "Unique identifier for the plugin (lowercase letters, numbers, hyphen)",
+      "minLength": 3,
+      "maxLength": 63,
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "version": {
+      "type": "string",
+      "description": "Version of the plugin (semver format required)",
+      "minLength": 1,
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9.-]+)?(\\+[a-zA-Z0-9.-]+)?$"
+    },
+    "name": {
+      "type": "object",
+      "description": "Localized plugin name",
+      "required": [
+        "ru",
+        "en"
+      ],
+      "properties": {
+        "ru": {
+          "type": "string",
+          "description": "Russian name",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "en": {
+          "type": "string",
+          "description": "English name",
+          "minLength": 1,
+          "maxLength": 30
+        }
+      },
+      "additionalProperties": false
+    },
+    "description": {
+      "type": "object",
+      "description": "Localized plugin description",
+      "required": [
+        "ru",
+        "en"
+      ],
+      "properties": {
+        "ru": {
+          "type": "string",
+          "description": "Russian description",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "en": {
+          "type": "string",
+          "description": "English description",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false
+    },
+    "support": {
+      "type": "array",
+      "description": "Support contact information",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "value"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Type of support contact",
+            "enum": [
+              "email"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "description": "Contact value",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "homepage": {
+      "type": "string",
+      "description": "Homepage URL for the plugin (http or https)",
+      "pattern": "^https?://",
+      "maxLength": 1000
+    },
+    "license": {
+      "type": "string",
+      "description": "License identifier (e.g., MIT, Apache-2.0)",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "keywords": {
+      "type": "array",
+      "description": "Keywords for plugin discovery",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 30
+      },
+      "uniqueItems": true
+    },
+    "whatsnew": {
+      "type": "string",
+      "description": "What's new in this version",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "externalHost": {
+      "type": "string",
+      "description": "External host URL for the plugin (https only)",
+      "format": "uri",
+      "pattern": "^https://",
+      "maxLength": 1000
+    },
+    "permissions": {
+      "type": "object",
+      "description": "Permissions required by the plugin",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "type": "array",
+          "description": "Data access permissions",
+          "items": {
+            "type": "string",
+            "enum": [
+              "tracker:issues:read",
+              "tracker:issues:write",
+              "tracker:issuetypes:read",
+              "tracker:statuses:read",
+              "tracker:queues:read",
+              "tracker:fields:read",
+              "tracker:entities:read",
+              "tracker:attachments:read",
+              "tracker:attachments:write",
+              "tracker:applications:read",
+              "tracker:boards:read",
+              "tracker:boards:write",
+              "tracker:bulk:read",
+              "tracker:bulk:write",
+              "tracker:bulkchange:read",
+              "tracker:bulkchange:write",
+              "tracker:charts:read",
+              "tracker:commentTemplates:read",
+              "tracker:commentTemplates:write",
+              "tracker:components:read",
+              "tracker:components:write",
+              "tracker:data:read",
+              "tracker:departments:read",
+              "tracker:entities:write",
+              "tracker:externalEventTypes:write",
+              "tracker:externalEvents:write",
+              "tracker:fields:write",
+              "tracker:filterFolders:write",
+              "tracker:filters:read",
+              "tracker:filters:write",
+              "tracker:goals:read",
+              "tracker:goals:write",
+              "tracker:groups:read",
+              "tracker:issueTemplates:read",
+              "tracker:issueTemplates:write",
+              "tracker:links:read",
+              "tracker:linktypes:read",
+              "tracker:liveBoards:write",
+              "tracker:localFields:read",
+              "tracker:maillists:read",
+              "tracker:maillists:write",
+              "tracker:myself:read",
+              "tracker:myself:write",
+              "tracker:priorities:read",
+              "tracker:queues:write",
+              "tracker:reminders:read",
+              "tracker:reminders:write",
+              "tracker:remotelinks:read",
+              "tracker:reports:read",
+              "tracker:reports:write",
+              "tracker:resolutions:read",
+              "tracker:resources:read",
+              "tracker:resources:write",
+              "tracker:roles:read",
+              "tracker:screens:read",
+              "tracker:services:read",
+              "tracker:sprints:read",
+              "tracker:sprints:write",
+              "tracker:system:write",
+              "tracker:tags:read",
+              "tracker:translations:read",
+              "tracker:users:read",
+              "tracker:users:write",
+              "tracker:versions:read",
+              "tracker:versions:write",
+              "tracker:workflows:read",
+              "tracker:workflows:write",
+              "tracker:worklog:read",
+              "tracker:worklog:write"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "ui": {
+          "type": "array",
+          "description": "UI permissions",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "device": {
+          "type": "array",
+          "description": "Device permissions",
+          "items": {
+            "type": "string",
+            "enum": [
+              "clipboard-write"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "external": {
+          "type": "array",
+          "description": "External permissions",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "slots": {
+      "type": "object",
+      "description": "Configuration for service slots",
+      "minProperties": 1,
+      "properties": {
+        "tracker": {
+          "type": "object",
+          "description": "Tracker service slots",
+          "minProperties": 1,
+          "properties": {
+            "issue.action": {
+              "type": "array",
+              "description": "Issue Action slot configurations",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/SlotConfig"
+              }
+            },
+            "issue.block": {
+              "type": "array",
+              "description": "Issue Block slot configurations",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/SlotConfig"
+              }
+            },
+            "issue.tab": {
+              "type": "array",
+              "description": "Issue Tab slot configurations",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/SlotConfig"
+              }
+            },
+            "issue.comment.action": {
+              "type": "array",
+              "description": "Issue Comment Action slot configurations",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/SlotConfig"
+              }
+            },
+            "navigation": {
+              "type": "array",
+              "description": "Navigation slot configurations",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/SlotConfig"
+              }
+            },
+            "trigger.create.action": {
+              "type": "array",
+              "description": "Trigger Create Action slot configurations",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/SlotConfig"
+              }
+            },
+            "trigger.edit.action": {
+              "type": "array",
+              "description": "Trigger Edit Action slot configurations",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/SlotConfig"
+              }
+            },
+            "project.action": {
+              "type": "array",
+              "description": "Project Action slot configurations",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/SlotConfig"
+              }
+            },
+            "portfolio.action": {
+              "type": "array",
+              "description": "Portfolio Action slot configurations",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/SlotConfig"
+              }
+            },
+            "goal.action": {
+              "type": "array",
+              "description": "Goal Action slot configurations",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/SlotConfig"
+              }
+            },
+            "attachment.viewer.action": {
+              "type": "array",
+              "description": "Attachment Viewer Action slot configurations",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/SlotConfig"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "SlotConfig": {
+      "type": "object",
+      "description": "Configuration for a specific slot",
+      "required": [
+        "entrypoint",
+        "title"
+      ],
+      "properties": {
+        "entrypoint": {
+          "type": "string",
+          "description": "Entry point file path for the slot",
+          "minLength": 1
+        },
+        "title": {
+          "type": "object",
+          "description": "Localized titles for the slot",
+          "required": [
+            "ru",
+            "en"
+          ],
+          "properties": {
+            "ru": {
+              "type": "string",
+              "description": "Russian title",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "en": {
+              "type": "string",
+              "description": "English title",
+              "minLength": 1,
+              "maxLength": 32
+            }
+          },
+          "additionalProperties": false
+        },
+        "description": {
+          "type": "object",
+          "description": "Localized descriptions for the slot",
+          "required": [
+            "ru",
+            "en"
+          ],
+          "properties": {
+            "ru": {
+              "type": "string",
+              "description": "Russian description",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "en": {
+              "type": "string",
+              "description": "English description",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

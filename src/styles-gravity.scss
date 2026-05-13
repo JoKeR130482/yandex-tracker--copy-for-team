@@ -1,0 +1,247 @@
+@import './reset.css';
+
+@import '@gravity-ui/uikit/styles/fonts.css';
+@import '@gravity-ui/uikit/styles/styles.css';
+
+:root {
+    /* Высота шапки */
+    --header-height-s: 26px;
+    --header-height-m: 44px;
+    --header-height-l: 56px;
+    --header-height: var(--header-height-m);
+
+    /** Высота текста табов на странице задачи */
+    --tab-line-height: 32px;
+
+    --yfm-tab-size-code: 4;
+
+    --g-border-radius-2xl: 16px;
+
+    /* page sticky elements top (the unit needed for calculations) */
+    // stylelint-disable-next-line length-zero-no-unit
+    --page-layout-top: 0px;
+    /* page sticky elements right (the unit needed for calculations) */
+    // stylelint-disable-next-line length-zero-no-unit
+    --page-layout-right: 0px;
+    /* page sticky elements bottom (the unit needed for calculations) */
+    // stylelint-disable-next-line length-zero-no-unit
+    --page-layout-bottom: 0px;
+}
+
+.g-root {
+    --yc-color-yandex-red: #fc3f1d;
+    // Косяк в uikit, используется старая переменная
+    --g-tooltip-max-width: var(--g-popover-max-width);
+
+    --mermaid-zoom-control-color: var(--g-color-text-primary);
+
+    /** Высота строк для многострочного текста */
+    --g-text-body-1-line-height-rel: 1.385;
+    --g-text-body-2-line-height-rel: 1.333;
+    --g-text-body-3-line-height-rel: 1.412;
+    --g-text-body-short-line-height-rel: 1.231;
+    --g-text-caption-1-line-height-rel: 1.333;
+    --g-text-caption-2-line-height-rel: 1.455;
+    --g-text-header-1-line-height-rel: 1.2;
+    --g-text-header-2-line-height-rel: 1.167;
+    --g-text-subheader-1-line-height-rel: 1.385;
+    --g-text-subheader-2-line-height-rel: 1.333;
+    --g-text-subheader-3-line-height-rel: 1.412;
+    --g-text-display-1-line-height-rel: 1.286;
+    --g-text-display-2-line-height-rel: 1.25;
+    --g-text-display-3-line-height-rel: 1.2;
+    --g-text-display-4-line-height-rel: 1.083;
+    --g-text-code-1-line-height-rel: 1.5;
+    --g-text-code-2-line-height-rel: 1.429;
+    --g-text-code-3-line-height-rel: 1.5;
+    --g-text-code-inline-1-line-height-rel: 1.167;
+    --g-text-code-inline-2-line-height-rel: 1.143;
+    --g-text-code-inline-3-line-height-rel: 1.25;
+
+    --clb-color-private-black-500: rgba(79, 78, 78, 0.7);
+    --clb-color-private-white-500: rgba(192, 192, 192, 0.7);
+
+    --g-color-base-selection-solid: #ebf4fe;
+
+    /** fix error in uikit for high contrast theme */
+    --g-color-base-modal: var(--g-color-base-background);
+
+    --g-popup-border-radius: var(--g-border-radius-s);
+    --g-modal-border-radius: var(--g-border-radius-s);
+
+    line-height: var(--g-text-body-1-line-height-rel);
+
+    // yarozhkov: STARTREK-32280: fix conflict between @yandex-cloud/uikitt and @gravity-ui/uikit
+    .g-label .g-label__icon {
+        position: absolute;
+    }
+
+    .page_name_issue,
+    .page_name_createIssue,
+    .page_name_portfolio,
+    .page_name_projects,
+    .page_name_goal,
+    .page_name_dashboard,
+    .page_name_agile-board,
+    .side-card {
+        --g-md-toolbar-sticky-inset: calc(-1 * var(--g-spacing-2));
+        --g-md-toolbar-sticky-border: none;
+    }
+
+    --status-type-new-color: var(--g-color-text-misc-heavy);
+    --status-type-new-background-color: var(--g-color-base-misc-light);
+    --status-type-new-background-color-hover: var(--g-color-base-misc-light-hover);
+    --status-type-new-bar-color: var(--g-color-base-misc-medium);
+
+    --status-type-in-progress-color: var(--g-color-text-info);
+    --status-type-in-progress-background-color: var(--g-color-base-info-light);
+    --status-type-in-progress-background-color-hover: var(--g-color-base-info-light-hover);
+    --status-type-in-progress-bar-color: var(--g-color-base-info-medium);
+
+    --status-type-paused-color: var(--g-color-text-warning-heavy);
+    --status-type-paused-background-color: var(--g-color-base-warning-light);
+    --status-type-paused-background-color-hover: var(--g-color-base-warning-light-hover);
+    --status-type-paused-bar-color: var(--g-color-base-warning-medium);
+
+    --status-type-postponed-color: var(--g-color-text-hint);
+    --status-type-postponed-background-color: var(--g-color-base-warning-light);
+    --status-type-postponed-background-color-hover: var(--g-color-base-warning-light-hover);
+    --status-type-postponed-bar-color: var(--g-color-base-warning-medium);
+
+    --status-type-blocked-color: var(--g-color-text-danger-heavy);
+    --status-type-blocked-background-color: var(--g-color-base-danger-light);
+    --status-type-blocked-background-color-hover: var(--g-color-base-danger-light-hover);
+    --status-type-blocked-bar-color: var(--g-color-base-danger-medium);
+
+    --status-type-done-color: var(--g-color-text-positive);
+    --status-type-done-background-color: var(--g-color-base-positive-light);
+    --status-type-done-background-color-hover: var(--g-color-base-positive-light-hover);
+    --status-type-done-bar-color: var(--g-color-base-positive-medium);
+
+    --status-type-exceeded-color: var(--g-color-text-utility);
+    --status-type-exceeded-background-color: var(--g-color-base-utility-light);
+    --status-type-exceeded-background-color-hover: var(--g-color-base-utility-light-hover);
+    --status-type-exceeded-bar-color: var(--g-color-base-utility-medium);
+
+    --status-type-cancelled-color: var(--g-color-text-complementary);
+    --status-type-cancelled-background-color: var(--g-color-base-generic);
+    --status-type-cancelled-background-color-hover: var(--g-color-base-generic-hover);
+    --status-type-cancelled-bar-color: var(--g-color-base-generic-medium);
+
+    --status-type-unknown-color: var(--g-color-text-misc-heavy);
+    --status-type-unknown-background-color: var(--g-color-base-misc-light);
+    --status-type-unknown-background-color-hover: var(--g-color-base-misc-light-hover);
+    --status-type-unknown-bar-color: var(--g-color-base-misc-medium);
+
+    --status-type-draft2-color: var(--g-color-text-hint);
+    --status-type-draft2-background-color: var(--g-color-base-warning-light);
+    --status-type-draft2-background-color-hover: var(--g-color-base-warning-light-hover);
+    --status-type-draft2-bar-color: var(--g-color-base-warning-medium);
+}
+
+body {
+    text-size-adjust: none;
+}
+
+body.g-root {
+    background-color: var(--g-color-base-generic-ultralight);
+}
+
+.g-button_view_flat-secondary.g-button_disabled:not(.g-button_loading)::before,
+.g-button_view_flat-secondary.g-button_disabled:not(.g-button_loading):hover::before {
+    background-color: transparent;
+}
+
+.g-button_disabled {
+    // forced `pointer-events: none` on a disabled element prevents it from
+    // showing its `title` tooltip explaining the reason of its being disabled
+    pointer-events: auto;
+}
+
+.g-dialog-btn-close[class] {
+    inset-inline-end: 20px;
+}
+
+.g-help-mark__popover {
+    max-width: 250px;
+}
+
+.user-org_billing-method_360 {
+    --nv-compact-content-max-height: none;
+}
+
+.g-user__info .g-user__name[class] {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.yfm {
+    // Fix mermaid in Safari
+    .mermaid svg {
+        max-height: none;
+    }
+}
+
+.g-hotkey[class] {
+    border-radius: var(--g-border-radius-s);
+}
+
+.yc-help-center__docs[class] {
+    padding-bottom: 0;
+}
+
+.yc-help-center__footer[class] {
+    padding-top: 0;
+}
+
+.g-actions-panel__note-wrapper[class] {
+    font-family: var(--g-text-body-font-family);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        /* stylelint-disable-next-line declaration-no-important */
+        scroll-behavior: auto !important;
+        /* stylelint-disable-next-line declaration-no-important */
+        transition-duration: 0.001ms !important;
+        /* stylelint-disable-next-line declaration-no-important */
+        animation-duration: 0.001ms !important;
+        /* stylelint-disable-next-line declaration-no-important */
+        animation-iteration-count: 1 !important;
+    }
+}
+
+.g-root_theme_dark {
+    // text
+    --g-color-text-primary: var(--g-color-text-light-primary);
+    --g-color-text-light-primary: rgba(255, 255, 255, 0.9); // --g-color-private-white-900
+
+    --g-color-text-complementary: var(--g-color-private-white-700);
+    --g-color-text-light-complementary: rgba(255, 255, 255, 0.9); // var(--g-color-private-white-750);
+
+    --g-color-text-secondary: var(--g-color-text-light-secondary);
+    --g-color-text-light-secondary: rgba(255, 255, 255, 0.55); // var(--g-color-private-white-550);
+
+    // Семантический цвет текста в лейблах:
+    --g-color-text-info-heavy: rgba(145, 179, 255, 1); // var(--g-color-private-blue-700-solid);
+    --g-color-text-positive-heavy: rgba(124, 196, 121, 1); // var(--g-color-private-green-650-solid);
+    --g-color-text-warning-heavy: rgba(255, 203, 0, 1); // var(--g-color-private-yellow-550-solid);
+    --g-color-text-danger-heavy: rgba(239, 127, 125, 1); // var(--g-color-private-red-700-solid);
+    --g-color-text-utility-heavy: rgba(236, 129, 248, 1); // var(--g-color-private-purple-750-solid);
+    --g-color-text-misc-heavy: rgba(160, 179, 195, 1); // var(--g-color-private-cool-grey-750-solid);
+
+    // lines
+    --g-color-line-generic: rgba(255, 255, 255, 0.25); // var(--g-color-private-white-250);
+    --g-color-line-generic-hover: rgba(255, 255, 255, 0.3); // var(--g-color-private-white-300);
+    --g-color-line-generic-active: rgba(255, 255, 255, 0.4); // var(--g-color-private-white-400);
+    --g-color-line-generic-accent: var(--g-color-line-generic);
+}
+
+.g-root_theme_light {
+    --g-color-text-secondary: var(--g-color-text-dark-secondary);
+    --g-color-text-dark-secondary: rgba(0, 0, 0, 0.55); // var(--g-color-private-black-550);
+    --g-color-line-generic: rgba(0, 0, 0, 0.15); // var(--g-color-private-black-150);
+}

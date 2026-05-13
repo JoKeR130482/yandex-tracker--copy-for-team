@@ -1,0 +1,41 @@
+{
+  "$schema": "./manifest.schema.json",
+  "slug": "yandex-tracker--copy-for-team",
+  "version": "1.0.0",
+  "name": {
+    "ru": "Копировать для команды",
+    "en": "Copy for team"
+  },
+  "description": {
+    "ru": "Создаёт копии текущей задачи для нескольких исполнителей",
+    "en": "Creates copies of the current issue for multiple assignees"
+  },
+  "support": [
+    {
+      "type": "email",
+      "value": "your.email@company.com"
+    }
+  ],
+  "permissions": {
+  "data": [
+    "tracker:issues:read",
+    "tracker:issues:write",
+    "tracker:queues:read",
+    "tracker:users:read"
+  ],
+  "ui": ["toaster"]
+},
+  "slots": {
+    "tracker": {
+      "issue.action": [
+        {
+          "entrypoint": "index.html",
+          "title": {
+            "ru": "Копировать для команды",
+            "en": "Copy for team"
+          }
+        }
+      ]
+    }
+  }
+}
